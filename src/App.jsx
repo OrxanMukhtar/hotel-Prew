@@ -1,7 +1,14 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { rooms, WHATSAPP_NUMBER } from './data/rooms'
 import RoomCard from './components/RoomCard'
 import BookingModal from './components/BookingModal'
+
+const reviews = [
+  { text: "Absolute silence and pure nature. The fireplace and the mist made it unforgettable.", author: "Elena R.", stars: 5 },
+  { text: "We needed to disappear. This cabin delivered perfect peace. Already planning the return.", author: "James & Sofia", stars: 5 },
+  { text: "Every detail felt intentional. The hot springs nearby were the perfect complement.", author: "Mika T.", stars: 5 },
+]
 
 function App() {
   const [modalOpen, setModalOpen] = useState(false)
@@ -17,12 +24,22 @@ function App() {
       <div className="bg" />
       <div className="user-icon" title="User account (coming soon)">👤</div>
 
-      <section className="hero">
+      <motion.section
+        className="hero"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
         <h1>ALONE</h1>
         <div className="subtitle">Cabin No. 7 · The Hermitage Collection</div>
-      </section>
+      </motion.section>
 
-      <div className="booking-card">
+      <motion.div
+        className="booking-card"
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
         <div className="form-row" onClick={() => openBooking()}>
           <span>📅</span>
           <span>Dates (From – To)</span>
@@ -34,7 +51,7 @@ function App() {
         <button className="btn-primary" onClick={() => openBooking()}>
           Check Availability
         </button>
-      </div>
+      </motion.div>
 
       <div className="amenities-card">
         <div className="amenities">
@@ -56,8 +73,29 @@ function App() {
       <section className="rooms-section">
         <h2>The Collection</h2>
         <div className="room-grid">
-          {rooms.map(room => (
-            <RoomCard key={room.id} room={room} onReserve={() => openBooking(room.id)} />
+          {rooms.map((room, i) => (
+            <motion.div
+              key={room.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+            >
+              <RoomCard room={room} onReserve={() => openBooking(room.id)} />
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="reviews-section">
+        <h2>Guest Voices</h2>
+        <div className="reviews-grid">
+          {reviews.map((r, i) => (
+            <div key={i} className="review-card">
+              <div className="stars">{'★'.repeat(r.stars)}</div>
+              <p style={{ marginTop: 8, fontSize: 15, lineHeight: 1.5 }}>"{r.text}"</p>
+              <div className="author">— {r.author}</div>
+            </div>
           ))}
         </div>
       </section>
