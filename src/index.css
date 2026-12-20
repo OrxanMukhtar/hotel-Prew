@@ -73,7 +73,7 @@ body {
   opacity: 0.9;
 }
 
-.booking-card, .amenities-card, .rooms-section, .reviews-section, .modal-content {
+.booking-card, .experience-section, .rooms-section, .reviews-section, .modal-content {
   background: var(--glass);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -118,35 +118,49 @@ body {
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(196,168,130,0.4); }
 .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 
-.amenities-card {
-  max-width: 720px;
-  margin: 30px auto;
-  padding: 24px;
+.experience-section {
+  max-width: 1100px;
+  margin: 60px auto 40px;
+  padding: 40px 30px;
 }
 
-.amenities {
-  display: flex;
-  justify-content: space-around;
+.experience-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
   text-align: center;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  gap: 16px;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
 }
 
-.amenity { font-size: 13px; opacity: 0.9; }
-.amenity .icon { font-size: 22px; margin-bottom: 6px; }
-
-.preview-row {
-  display: flex;
-  gap: 16px;
-  align-items: center;
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
 }
 
-.preview-row img {
-  width: 90px;
-  height: 70px;
-  object-fit: cover;
-  border-radius: 12px;
+.experience-card {
+  background: rgba(0,0,0,0.1);
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.exp-icon {
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+
+.experience-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.experience-card p {
+  font-size: 14px;
+  opacity: 0.85;
+  line-height: 1.5;
 }
 
 .stars { color: #f5d76e; letter-spacing: 2px; }
